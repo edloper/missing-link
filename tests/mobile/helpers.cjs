@@ -19,7 +19,7 @@ async function waitForPicker(page) {
 }
 
 async function openPicker(page) {
-    await page.goto('/game_fullscreen.html');
+    await page.goto('/dots/game_fullscreen.html');
     await waitForPicker(page);
 }
 

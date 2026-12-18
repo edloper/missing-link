@@ -3,7 +3,7 @@
 *.old
 
 # Local-only files (everything committed here is published on the website)
-backgrounds/personal/
+dots/backgrounds/personal/
 todo.txt
 
 # Development dependencies and browser test artifacts

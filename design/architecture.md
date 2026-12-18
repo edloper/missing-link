@@ -9,9 +9,30 @@ Playwright/WebKit mobile checks are described in
 `testing.md`. `code_review.md` records the 2026-10-20 review and executable
 regressions and repair status. Published levels and progress keys are unchanged.
 
+## Site layout
+
+Since 2026-12-18 the game is at https://www.the-missing-link.org/dots/: the
+whole game (pages, `javascript/`, `levels/`, `images/`, `style.css`,
+`manifest.webmanifest`) is in the `dots/` folder. Every path below is
+relative to `dots/` unless it starts with `/`. The game's links are all
+relative, so it doesn't depend on the folder's name.
+
+At the repo root, the site itself has only:
+
+- `index.html`: a bare page that says "The Missing Link", with no links,
+  scripts or manifest. The owner wanted the root to give away nothing else.
+- `game_fullscreen.html`, `game.html`, `editor.html`: redirects to the same
+  page in `/dots/`, keeping `?query` and `#hash`, so old links and Home
+  Screen icons added before the move still work (old iPhone icons open
+  `/game_fullscreen.html`).
+
+Saved progress carried over: it is in `localStorage` for the whole origin,
+keyed by the relative level URLs (`levels/<name>.json`), which didn't change.
+
 ## Pages
 
-- `index.html`: title page, linking to the game and the editor.
+- `index.html`: the game's title page (`/dots/`), linking to the game and the
+  editor.
 - `game_fullscreen.html`: the game (see "Phones and tablets" below).
 - `game.html`: an older, non-fullscreen version of the game. It still works
   but nothing links to it.
@@ -64,7 +85,8 @@ also accepts older zero-terminated PNG strings.
 
 - The editor colors each triangle from the background image under it.
   `imageFilename` is a bare filename. The editor looks for it in
-  `backgrounds/`, then in `backgrounds/personal/`.
+  `backgrounds/`, then in `backgrounds/personal/` (both in `dots/`, next to
+  `editor.html`; `dots/backgrounds/personal/` is the gitignored one).
 - `backgrounds/personal/` is gitignored, so it is not published. It holds
   family photos, and web clipart that is watermarked or may be copyrighted.
   Only images the owner made or has a license for belong in `backgrounds/`
@@ -125,9 +147,10 @@ shrank it to about 40%, so buttons and text were tiny: review item R25).
   iOS doesn't zoom in on them (`style.css`, `pointer: coarse`). Text outside
   the save code fields can't be selected, and long presses don't open the
   callout menu.
-- Installing: `manifest.webmanifest` (scope `/`, `start_url`
-  `/game_fullscreen.html`, so the app opens the game even when added from the
-  title page) and the Apple meta tags. The icons (`images/icon-*.png`) are made
+- Installing: `manifest.webmanifest` (scope `/dots/`, `start_url`
+  `/dots/game_fullscreen.html`, so the app opens the game even when added
+  from the title page; `id` is still `/`, as before the move, so browsers
+  treat it as the same app) and the Apple meta tags. The icons (`images/icon-*.png`) are made
   from `images/icon.svg` (a redrawing of `icon_blue.png`) by
   `scripts/make_icons.cjs`. An installed Home Screen icon keeps the icon,
   start page and status bar style it was added with: to see changes, delete it

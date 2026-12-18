@@ -22,7 +22,7 @@ but don't fix to `loose_ends.md`, and remove items from `loose_ends.md` and
   with no review step. Confirm with the owner before pushing.
 - Everything committed is publicly downloadable from the site. Never commit
   personal photos, or images that are watermarked or may be copyrighted: they
-  go in `backgrounds/personal/`, which is gitignored. Ask before committing
+  go in `dots/backgrounds/personal/`, which is gitignored. Ask before committing
   anything else personal.
 - Files only for agents and developers (like these notes and `design/`) must
   stay in the `exclude` list in `_config.yml`, so they aren't published as
@@ -31,7 +31,7 @@ but don't fix to `loose_ends.md`, and remove items from `loose_ends.md` and
 ## Changing levels
 
 Players' saved progress refers to levels by URL and to dots by index, and
-levels unlock in `javascript/level_urls.js` order. Before editing a published
+levels unlock in `dots/javascript/level_urls.js` order. Before editing a published
 level's dots, or renaming or reordering levels, tell the owner how it affects
 players' progress.
 
@@ -44,9 +44,12 @@ players' progress.
 
 ## Testing
 
-- Run `python server.py 8001` and open http://localhost:8001/. Port 8000 may
-  already be in use on the owner's machine.
-- `node --check javascript/<file>.js` catches syntax errors.
+- The game is in `dots/` (served at `/dots/`); the site root is only a bare
+  title page plus redirects from the game's old URLs. See "Site layout" in
+  `design/architecture.md`.
+- Run `python server.py 8001` and open http://localhost:8001/dots/. Port 8000
+  may already be in use on the owner's machine.
+- `node --check dots/javascript/<file>.js` catches syntax errors.
 - Check changes in a browser. `game` and `editor` are globals on their pages
   (the level picker is not): `$('.thumbnail').eq(i).click()` opens level i,
   `game.hint()` adds one correct edge, and `editor.loadFromJson(text)` /

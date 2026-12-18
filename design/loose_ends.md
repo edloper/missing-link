@@ -47,7 +47,7 @@ server also intermittently refuses bursts of script requests. See the review.
     can still be selected and copied, and the page is back in place after the
     keyboard closes.
   - Delete the old Home Screen icon (save a code first: this deletes its
-    progress) and add the game again from `index.html`: it should open the
+    progress) and add the game again from `/dots/`: it should open the
     game, with the new icon, and no blur at the top of the level picker or of
     a level (the status bar takes the screen's color). Rotate on both screens.
   - On a phone with a notch, in landscape: the back button, Undo, Hint and
@@ -58,3 +58,13 @@ server also intermittently refuses bursts of script requests. See the review.
   to an iPhone's Home Screen, open a level, turn the phone portrait ->
   landscape -> portrait, and check that the buttons (Back, Hint, Undo, Easy
   Mode, and the level picker's buttons and thumbnails) still answer taps.
+
+## Moving the game to /dots/ (2026-12-18)
+
+- Untested on a real iPhone: that a Home Screen icon added before the move
+  (it opens `/game_fullscreen.html`) is sent on to `/dots/game_fullscreen.html`,
+  stays full screen, and keeps its progress. WebKit tests only check the
+  redirect itself.
+- Local background images moved with the editor: in a checkout made before
+  the move, move `backgrounds/` to `dots/backgrounds/` (it is gitignored, so
+  git doesn't move it).

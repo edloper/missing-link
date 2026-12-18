@@ -1,5 +1,8 @@
 # Deployment
 
+- The game is at https://www.the-missing-link.org/dots/ (the `dots/` folder);
+  the root page only says "The Missing Link" (see "Site layout" in
+  `architecture.md`).
 - https://www.the-missing-link.org/ is GitHub Pages serving the `main` branch
   of https://github.com/edloper/missing-link (root folder). Jekyll is on
   (`_config.yml`), and it skips files ending in `~` and the files listed under

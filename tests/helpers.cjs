@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'dots');
 
 // Load the unmodified script-tag sources in a fresh global scope per test.
 // Only drawing, time and browser I/O are faked; model/game logic is real.

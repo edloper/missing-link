@@ -1,47 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <title>Missing Link</title>
-  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-  <link rel="stylesheet" href="style.css"> 
-  <link rel="icon" type="image/png" href="images/icon_blue.png">
-  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.0/dist/svg.min.js"></script>
-  <script src="javascript/string_to_png.js"></script>
-  <script src="javascript/svg_to_png.js"></script>
-  <script src="javascript/toggle.js"></script>
-  <script src="javascript/shapes.js"></script>
-  <script src="javascript/color.js"></script>
-  <script src="javascript/graph.js"></script>
-  <script src="javascript/mouse_handler.js"></script>
-  <script src="javascript/confetti.js"></script>
-  <script src="javascript/editor.js"></script>
-  <script src="javascript/game.js"></script>
-  <script src="javascript/colorpicker.js"></script>
-  <script src="javascript/level_urls.js"></script>
-  <script>
-    const MIN_WIDTH = 500;
-    const MAX_WIDTH = Math.min(1000, window.innerHeight - 420);
-    //const MAX_WIDTH = Math.min(1000, window.innerHeight - 320);
-
-    $(function() {
-	var editorContainer = document.getElementById('editor');
-	
-	// Adjust size.  Keep hight=width to preserve the aspect ratio of the game.
-	var naturalWidth = editorContainer.offsetWidth - 50;
-	console.log("natural width", naturalWidth);
-	var width = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, naturalWidth));
-	var height = width;
-
-	editor = new LevelEditor(editorContainer, width, height);
-    });
-  </script>
+  <!-- The game moved to /dots/ on 2026-12-18. This page sends old links
+       and old Home Screen icons there, keeping any ?query and #hash. -->
+  <meta name="robots" content="noindex">
+  <script>location.replace("/dots/editor.html" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=/dots/editor.html">
 </head>
 <body>
-  <img src="images/titles/title9.jpg" class="missingLinkTitle">
-  <div id="editor"></div>
+  <p><a href="/dots/editor.html">Missing Link has moved.</a></p>
 </body>
 </html>
-
-

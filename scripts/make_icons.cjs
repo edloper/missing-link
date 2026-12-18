@@ -1,5 +1,5 @@
 // Makes the PNG icons for the Home Screen and the web app manifest from
-// images/icon.svg.  Run after changing the icon:
+// dots/images/icon.svg.  Run after changing the icon:
 //
 //     npm ci && npx playwright install webkit
 //     node scripts/make_icons.cjs
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const {webkit} = require('@playwright/test');
 
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..', 'dots');
 const svg = fs.readFileSync(path.join(root, 'images', 'icon.svg'), 'utf8');
 const maskable = svg.replace('<g id="picture">',
 			     '<g id="picture" transform="translate(15 15) scale(0.7)">');
@@ -29,7 +29,7 @@ const icons = [
 	await page.setContent(`<body style="margin:0">${sized}</body>`);
 	await page.screenshot({path: path.join(root, 'images', icon.file)});
 	await page.close();
-	console.log('wrote images/' + icon.file);
+	console.log('wrote dots/images/' + icon.file);
     }
     await browser.close();
 })();

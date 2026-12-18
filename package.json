@@ -8,8 +8,8 @@
     "test:mobile": "playwright test",
     "test:mobile:headed": "playwright test --headed",
     "test:mobile:report": "playwright show-report",
-    "mobile:iphone": "playwright open --browser=webkit --device=\"iPhone 13\" http://127.0.0.1:8001/game_fullscreen.html",
-    "mobile:ipad": "playwright open --browser=webkit --device=\"iPad (gen 7)\" http://127.0.0.1:8001/game_fullscreen.html"
+    "mobile:iphone": "playwright open --browser=webkit --device=\"iPhone 13\" http://127.0.0.1:8001/dots/game_fullscreen.html",
+    "mobile:ipad": "playwright open --browser=webkit --device=\"iPad (gen 7)\" http://127.0.0.1:8001/dots/game_fullscreen.html"
   },
   "engines": {
     "node": ">=22"

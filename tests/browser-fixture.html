@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Isolated test fixture</title>
-<base href="../">
+<base href="../dots/">
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -28,7 +28,7 @@
 	  ...['string_to_png', 'svg_to_png', 'toggle', 'shapes', 'color',
 	      'graph', 'mouse_handler', 'confetti', 'game', 'level_picker',
 	      'editor', 'colorpicker', 'level_urls'].map(name => 'javascript/' + name + '.js'),
-	  'tests/browser-tests.js',
+	  '../tests/browser-tests.js',
       ];
       for (const src of sources) {
 	  await new Promise((resolve, reject) => {

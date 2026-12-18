@@ -100,7 +100,8 @@ The runner starts `python server.py 8001` if needed and otherwise reuses the
 local server. One worker avoids overwhelming its small connection backlog.
 
 - `npm run test:mobile`: functional mobile checks and all 39 browser regressions
-  in each device/orientation.
+  in each device/orientation, plus `site.spec.cjs`: the bare root page, the
+  redirects from the game's old URLs into `/dots/`, and the manifest.
 - `npm run test:mobile -- --project=iphone-portrait`: run one device profile.
 - `npm run test:mobile:headed -- --project=ipad-portrait`: watch automated checks.
 - `npm run test:mobile:report`: inspect the latest full-suite HTML report.
